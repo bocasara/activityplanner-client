@@ -5,6 +5,7 @@ import AddActivity from "./AddActivity";
 import EditActivity from "./EditActivity";
 import ActivityDetail from "./ActivityDetail";
 import ProtectedRoute from "./ProtectedRoute";
+import { Profile } from "./Profile";
 import { Link, Route, Routes, Navigate, useNavigate } from "react-router-dom";
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
 
   function logout() {
     localStorage.removeItem("token");
+    localStorage.removeItem("userId")
     navigate("/login");
   }
 
@@ -22,6 +24,7 @@ function App() {
         {token ? (
           <>
             <Link to="/activities">Activities</Link>
+            <Link to="/profile">Profile</Link>
             <button onClick={logout}>Log out</button>
           </>
         ) : (
@@ -64,6 +67,14 @@ function App() {
           element={
             <ProtectedRoute>
               <EditActivity />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
             </ProtectedRoute>
           }
         />
