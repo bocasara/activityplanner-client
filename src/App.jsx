@@ -7,6 +7,9 @@ import ActivityDetail from "./ActivityDetail";
 import ProtectedRoute from "./ProtectedRoute";
 import { Profile } from "./Profile";
 import { Link, Route, Routes, Navigate, useNavigate } from "react-router-dom";
+import Group from "./Group";
+import CreateGroup from "./CreateGroup";
+import GroupDetails from "./GroupDetails";
 
 function App() {
   const navigate = useNavigate();
@@ -14,7 +17,7 @@ function App() {
 
   function logout() {
     localStorage.removeItem("token");
-    localStorage.removeItem("userId")
+    localStorage.removeItem("userId");
     navigate("/login");
   }
 
@@ -25,6 +28,7 @@ function App() {
           <>
             <Link to="/activities">Activities</Link>
             <Link to="/profile">Profile</Link>
+            <Link to="/groups">Groups</Link>
             <button onClick={logout}>Log out</button>
           </>
         ) : (
@@ -78,6 +82,32 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/groups"
+          element={
+            <ProtectedRoute>
+              <Group />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/groups/new"
+          element={
+            <ProtectedRoute>
+              <CreateGroup />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/groups/:id"
+          element={
+            <ProtectedRoute>
+              <GroupDetails />
+            </ProtectedRoute>
+          }
+        />
+
         <Route path="*" element={<Navigate to="/activities" replace />} />
       </Routes>
     </div>

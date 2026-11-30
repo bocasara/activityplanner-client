@@ -30,7 +30,7 @@ export default function CreateGroup() {
       <input
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder="Group anme"
+        placeholder="Group name"
       />
       <input
         value={description}
@@ -38,7 +38,7 @@ export default function CreateGroup() {
         placeholder="Description (optional)"
       />
       <button type="submit">Create</button>
-      <button type="button" onClick={() => navigate("/group")}>
+      <button type="button" onClick={() => navigate("/groups")}>
         Cancel
       </button>
       {error && <p style={{ color: "red" }}>{error}</p>}

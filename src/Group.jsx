@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { apiFetch } from "./api";
 
 export default function Group() {
   const navigate = useNavigate();
-  const [group, setGroups] = useState("");
+  const [groups, setGroups] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const [code, setCode] = useState("");
-  const [joinError, setJoinErroor] = useState("");
+  const [joinError, setJoinError] = useState("");
 
   useEffect(() => {
     async function load() {
@@ -20,38 +20,38 @@ export default function Group() {
           return;
         }
         if (!res.ok) {
-          setError("Failed to load group.");
+          setError("Failed to load groups.");
           return;
         }
         const data = await res.json();
         setGroups(data);
       } catch {
-        setError("Could not reach the serber");
+        setError("Could not reach the server");
       } finally {
         setLoading(false);
       }
     }
     load();
-  }, [nsvigate]);
+  }, [navigate]);
 
   async function handleJoin(e) {
     e.preventDefault();
-    setJoinErroor("");
-    const res = await apiFetch(`/groups/join/${code}`, { method: "POSY" });
-    if (res.status === 401) {
-      setJoinErroor("No gtoup with that code");
+    setJoinError("");
+    const res = await apiFetch(`/groups/join/${code}`, { method: "POST" });
+    if (res.status === 404) {
+      setJoinError("No group with that code");
       return;
     }
     if (res.status === 409) {
-      setJoinErroor(await res.text());
+      setJoinError(await res.text());
       return;
     }
     if (!res.ok) {
-      setJoinErroor("Failed to join");
+      setJoinError("Failed to join");
       return;
     }
-    const group = await res.jsonroup();
-    navigate(`/groups/%{group.groupIf}`);
+    const group = await res.json();
+    navigate(`/groups/${group.groupId}`);
   }
 
   if (loading) return <p>Loading groups...</p>;
