@@ -6,7 +6,14 @@ import EditActivity from "./EditActivity";
 import ActivityDetail from "./ActivityDetail";
 import ProtectedRoute from "./ProtectedRoute";
 import { Profile } from "./Profile";
-import { Link, Route, Routes, Navigate, useNavigate } from "react-router-dom";
+import {
+  Link,
+  NavLink,
+  Route,
+  Routes,
+  Navigate,
+  useNavigate,
+} from "react-router-dom";
 import Group from "./Group";
 import CreateGroup from "./CreateGroup";
 import GroupDetails from "./GroupDetails";
@@ -24,23 +31,33 @@ function App() {
 
   return (
     <div>
-      <nav style={{ display: "flex", gap: 10, marginBottom: 20 }}>
-        {token ? (
-          <>
-            <Link to="/activities">Activities</Link>
-            <Link to="/profile">Profile</Link>
-            <Link to="/groups">Groups</Link>
-            <button onClick={logout}>Log out</button>
-          </>
-        ) : (
-          <>
-            <Link to="/login">Login</Link>
-            <Link to="/register">Register</Link>
-          </>
-        )}
-      </nav>
+      <header className="appbar">
+        <div className="appbar-inner">
+          <Link to="/activities" className="brand">
+            Activity Planner
+          </Link>
+          <nav>
+            {token ? (
+              <>
+                <NavLink to="/activities">Activities</NavLink>
+                <NavLink to="/groups">Groups</NavLink>
+                <NavLink to="/profile">Profile</NavLink>
+                <button className="link-btn" onClick={logout}>
+                  Log out
+                </button>
+              </>
+            ) : (
+              <>
+                <NavLink to="/login">Login</NavLink>
+                <NavLink to="/register">Register</NavLink>
+              </>
+            )}
+          </nav>
+        </div>
+      </header>
 
-      <Routes>
+      <main className="container">
+        <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route
@@ -118,7 +135,8 @@ function App() {
         />
 
         <Route path="*" element={<Navigate to="/activities" replace />} />
-      </Routes>
+        </Routes>
+      </main>
     </div>
   );
 }

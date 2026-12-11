@@ -141,7 +141,7 @@ export function Profile() {
       </form>
 
       <hr />
-      <button onClick={handleDelete} style={{ color: "red" }}>
+      <button onClick={handleDelete} className="danger">
         Delete account
       </button>
       {message && <p style={{ color: "green" }}>{message}</p>}

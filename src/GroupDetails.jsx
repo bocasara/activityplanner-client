@@ -136,38 +136,83 @@ export default function GroupDetails() {
 
   return (
     <div>
-      <button onClick={() => navigate("/groups")}>← Back</button>
-      <p>
-        <em>Your role: {me?.role ?? "—"}</em>
-      </p>
-      <h2>{group.name}</h2>
-      <p>{group.description || "—"}</p>
-      <p>
-        <strong>Budget:</strong>{" "}
-        {group.budget != null ? `$${group.budget}` : "—"}
-      </p>
-      <p>
-        <strong>Location:</strong> {group.location || "—"}
-      </p>
-      <p>
-        <strong>Invitation code:</strong> {group.invitationCode || "—"}
-      </p>
-      <p>
-        <strong>Members ({members.length}):</strong>
-      </p>
+      <button className="back" onClick={() => navigate("/groups")}>
+        ← Back
+      </button>
+
+      <div className="card">
+        <div className="hero-top">
+          <div className="avatar lg">
+            {group.name?.[0]?.toUpperCase() ?? "?"}
+          </div>
+          <div className="grow">
+            <h2>{group.name}</h2>
+            <p className="muted">{group.description || "No description"}</p>
+          </div>
+          {me && (
+            <span className={`badge ${isAdmin ? "admin" : ""}`}>{me.role}</span>
+          )}
+        </div>
+
+        <div className="meta">
+          <div className="meta-item">
+            <span className="meta-label">Budget</span>
+            <span className="meta-value">
+              {group.budget != null ? `$${group.budget}` : "Not set"}
+            </span>
+          </div>
+          <div className="meta-item">
+            <span className="meta-label">Location</span>
+            <span className="meta-value">
+              {group.location
+                ? String(group.location).replace(/_/g, " ")
+                : "Not set"}
+            </span>
+          </div>
+          {group.invitationCode && (
+            <div className="meta-item">
+              <span className="meta-label">Invitation code</span>
+              <span className="meta-value code">{group.invitationCode}</span>
+            </div>
+          )}
+        </div>
+
+        <div className="actions">
+          {isAdmin && (
+            <button onClick={() => navigate(`/groups/${id}/edit`)}>
+              Edit group
+            </button>
+          )}
+          {me && <button onClick={handleLeave}>Leave group</button>}
+          {isAdmin && (
+            <button className="danger" onClick={handleDelete}>
+              Delete group
+            </button>
+          )}
+        </div>
+      </div>
+
+      <h3>Members ({members.length})</h3>
       {members.length === 0 ? (
-        <p>No members yet.</p>
+        <p className="empty">No members yet.</p>
       ) : (
-        <ul>
+        <ul className="cards">
           {members.map((m) => (
-            <li key={m.userId}>
-              {m.username} - {m.role}
-              {isMe(m) && " (you)"}
+            <li key={m.userId} className="li-row">
+              <div className="avatar round">
+                {m.username?.[0]?.toUpperCase() ?? "?"}
+              </div>
+              <div className="grow">
+                <span className="item-title">
+                  {m.username}
+                  {isMe(m) && <span className="muted"> (you)</span>}
+                </span>
+              </div>
+              <span className={`badge ${m.role === "Admin" ? "admin" : ""}`}>
+                {m.role}
+              </span>
               {isAdmin && !isMe(m) && (
-                <button
-                  onClick={() => handleKick(m.userId)}
-                  style={{ marginLeft: 8 }}
-                >
+                <button className="danger" onClick={() => handleKick(m.userId)}>
                   Kick
                 </button>
               )}
@@ -177,35 +222,21 @@ export default function GroupDetails() {
       )}
 
       {isAdmin && (
-        <form onSubmit={handleAddMember} style={{ marginTop: 10 }}>
+        <form onSubmit={handleAddMember}>
           <h4>Add member</h4>
           <input
             value={newUsername}
             onChange={(e) => setNewUsername(e.target.value)}
             placeholder="Username"
           />
-          <button type="submit">Add</button>
+          <button type="submit">Add member</button>
         </form>
       )}
       {isAdmin && (
         <GroupPreferences groupId={id} group={group} onSaved={loadGroup} />
       )}
 
-      <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
-        {me && <button onClick={handleLeave}>Leave group</button>}
-        {isAdmin && (
-          <button onClick={() => navigate(`/groups/${id}/edit`)}>
-            Edit group
-          </button>
-        )}
-        {isAdmin && (
-          <button style={{ color: "red" }} onClick={handleDelete}>
-            Delete group
-          </button>
-        )}
-
-        {me && <GroupRecommendations groupId={id} group={group} />}
-      </div>
+      {me && <GroupRecommendations groupId={id} group={group} />}
     </div>
   );
 }

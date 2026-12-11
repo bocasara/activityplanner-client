@@ -77,29 +77,27 @@ export default function EditGroup() {
   if (loading) return <p>Loading...</p>;
 
   return (
-    <div>
-      <button onClick={() => navigate(`/groups/${id}`)}>← Back</button>
-      <h2>Edit group</h2>
+    <div className="narrow">
+      <button className="back" onClick={() => navigate(`/groups/${id}`)}>
+        ← Back
+      </button>
 
       <form onSubmit={handleSubmit}>
-        <div>
-          <label>
-            Name:{" "}
-            <input value={name} onChange={(e) => setName(e.target.value)} />
-          </label>
-        </div>
+        <h2>Edit group</h2>
+        <label>
+          Name
+          <input value={name} onChange={(e) => setName(e.target.value)} />
+        </label>
 
-        <div style={{ marginTop: 8 }}>
-          <label>
-            Description:{" "}
-            <textarea
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-            />
-          </label>
-        </div>
+        <label>
+          Description
+          <textarea
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+        </label>
 
-        <button type="submit" disabled={saving} style={{ marginTop: 8 }}>
+        <button type="submit" disabled={saving}>
           {saving ? "Saving..." : "Save changes"}
         </button>
       </form>

@@ -65,8 +65,8 @@ export default function AddActivity() {
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ marginTop: 20 }}>
-      <h3>Add Activity</h3>
+    <form onSubmit={handleSubmit}>
+      <h2>Add activity</h2>
       <input
         value={name}
         onChange={(e) => setName(e.target.value)}
@@ -87,7 +87,7 @@ export default function AddActivity() {
       <select value={location} onChange={(e) => setLocation(e.target.value)}>
         {LOCATIONS.map((loc) => (
           <option key={loc} value={loc}>
-            {loc}
+            {loc.replace(/_/g, " ")}
           </option>
         ))}
       </select>

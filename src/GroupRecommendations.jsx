@@ -43,12 +43,12 @@ export default function GroupRecommendations({ groupId, group }) {
   }
 
   return (
-    <div style={{ marginTop: 24 }}>
+    <div>
       <h3>Recommendations</h3>
 
-      <form onSubmit={handleGet}>
+      <form onSubmit={handleGet} className="filters">
         <label>
-          Budget:{" "}
+          Budget
           <input
             type="number"
             min="0"
@@ -58,8 +58,8 @@ export default function GroupRecommendations({ groupId, group }) {
           />
         </label>
 
-        <label style={{ marginLeft: 12 }}>
-          Location:{" "}
+        <label>
+          Location
           <select value={location} onChange={(e) => setLocation(e.target.value)}>
             {LOCATIONS.map((loc) => (
               <option key={loc} value={loc}>
@@ -69,7 +69,7 @@ export default function GroupRecommendations({ groupId, group }) {
           </select>
         </label>
 
-        <button type="submit" disabled={loading} style={{ marginLeft: 12 }}>
+        <button type="submit" disabled={loading}>
           {loading ? "Finding..." : "Get recommendations"}
         </button>
       </form>
@@ -77,40 +77,42 @@ export default function GroupRecommendations({ groupId, group }) {
       {error && <p style={{ color: "red" }}>{error}</p>}
 
       {results !== null && results.length === 0 && (
-        <p>No activities match this budget and location.</p>
+        <p className="empty">No activities match this budget and location.</p>
       )}
 
       {results !== null && results.length > 0 && (
-        <ul style={{ listStyle: "none", padding: 0 }}>
+        <ul className="cards">
           {results.map((a) => (
-            <li
-              key={a.activityId}
-              style={{
-                border: "1px solid #ccc",
-                borderRadius: 8,
-                padding: 12,
-                marginBottom: 10,
-              }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <strong>{a.name}</strong>
-                <span>{a.scorePercent}% match</span>
+            <li key={a.activityId} className="rec-card">
+              <div className="rec-top">
+                <span className="item-title">{a.name}</span>
+                <span className="badge">{a.scorePercent}% match</span>
               </div>
 
-              <p style={{ margin: "4px 0" }}>{a.description || "—"}</p>
+              {/* Visual match score: bar width = score percent. */}
+              <div className="score-bar">
+                <div style={{ width: `${a.scorePercent}%` }} />
+              </div>
 
-              <p style={{ margin: "4px 0" }}>
-                ${a.price} · {String(a.location).replace(/_/g, " ")}
-              </p>
+              <p className="item-sub">{a.description || "No description"}</p>
 
-              <p style={{ margin: "4px 0" }}>
-                Matches {a.matchedMembers} of {a.totalMembers} members
-              </p>
+              <div className="rec-meta">
+                <span>
+                  ${a.price} · {String(a.location).replace(/_/g, " ")}
+                </span>
+                <span>
+                  Matches {a.matchedMembers} of {a.totalMembers} members
+                </span>
+              </div>
 
               {a.sharedInterests?.length > 0 && (
-                <p style={{ margin: "4px 0" }}>
-                  Shared interests: {a.sharedInterests.join(", ")}
-                </p>
+                <div style={{ marginTop: 10 }}>
+                  {a.sharedInterests.map((i) => (
+                    <span key={i} className="chip">
+                      {i}
+                    </span>
+                  ))}
+                </div>
               )}
             </li>
           ))}

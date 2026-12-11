@@ -42,21 +42,44 @@ export default function Activities() {
 
   return (
     <div>
-      <h2>Activities</h2>
-      <Link to="/activities/new">+ Add activity</Link>
+      <div className="page-header">
+        <h2>Activities</h2>
+        <Link to="/activities/new" className="btn">
+          + Add activity
+        </Link>
+      </div>
 
       {activities.length === 0 ? (
-        <p>No activities</p>
+        <p className="empty">No activities yet — add your first one!</p>
       ) : (
-        <ul>
+        <ul className="cards">
           {activities.map((a) => (
-            <li key={a.id}>
-              <Link to={`/activities/${a.id}`}>
-                <strong>{a.name}</strong>
-              </Link>{" "}
-              - {a.description} (${a.price}){" "}
-              <Link to={`/activities/${a.id}/edit`}>Edit</Link>{" "}
-              <button onClick={() => handleDelete(a.id)}>Delete</button>
+            <li key={a.id} className="li-row">
+              <div className="grow">
+                <Link to={`/activities/${a.id}`} className="item-title">
+                  {a.name}
+                </Link>
+                <p className="item-sub">{a.description || "No description"}</p>
+                {a.location && (
+                  <span className="chip plain">
+                    {String(a.location).replace(/_/g, " ")}
+                  </span>
+                )}
+                {a.interests?.map((i) => (
+                  <span key={i} className="chip">
+                    {i}
+                  </span>
+                ))}
+              </div>
+              <span className="badge">${a.price}</span>
+              <div className="row-actions">
+                <Link to={`/activities/${a.id}/edit`} className="btn ghost">
+                  Edit
+                </Link>
+                <button className="danger" onClick={() => handleDelete(a.id)}>
+                  Delete
+                </button>
+              </div>
             </li>
           ))}
         </ul>

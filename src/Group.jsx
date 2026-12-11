@@ -59,27 +59,40 @@ export default function Group() {
 
   return (
     <div>
-      <h2>My Groups</h2>
-      <Link to="/groups/new">+ Create group</Link>
+      <div className="page-header">
+        <h2>My Groups</h2>
+        <Link to="/groups/new" className="btn">
+          + Create group
+        </Link>
+      </div>
 
       {groups.length === 0 ? (
-        <p>You're not in any groups yet.</p>
+        <p className="empty">
+          You're not in any groups yet. Create one or join with a code below.
+        </p>
       ) : (
-        <ul>
+        <ul className="cards">
           {groups.map((g) => (
-            <li key={g.groupId}>
-              <Link to={`/groups/${g.groupId}`}>
-                <strong>{g.name}</strong>
-              </Link>{" "}
-              — {g.members.length} member(s)
+            <li key={g.groupId} className="li-row">
+              <div className="avatar">{g.name?.[0]?.toUpperCase() ?? "?"}</div>
+              <div className="grow">
+                <Link to={`/groups/${g.groupId}`} className="item-title">
+                  {g.name}
+                </Link>
+                <span className="muted">
+                  {g.members.length} member{g.members.length === 1 ? "" : "s"}
+                </span>
+              </div>
+              <Link to={`/groups/${g.groupId}`} className="btn ghost">
+                Open →
+              </Link>
             </li>
           ))}
         </ul>
       )}
 
-      <hr />
       <form onSubmit={handleJoin}>
-        <h3>Join a group</h3>
+        <h4>Join a group</h4>
         <input
           value={code}
           onChange={(e) => setCode(e.target.value)}

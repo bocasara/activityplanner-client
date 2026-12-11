@@ -93,11 +93,8 @@ export default function EditActivity() {
   if (loading) return <p>Loading...</p>;
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      style={{ marginTop: 10, border: "1px solid #ccc", padding: 10 }}
-    >
-      <h4>Edit Activity</h4>
+    <form onSubmit={handleSubmit}>
+      <h2>Edit activity</h2>
       <input
         value={name}
         onChange={(e) => setName(e.target.value)}
@@ -118,7 +115,7 @@ export default function EditActivity() {
       <select value={location} onChange={(e) => setLocation(e.target.value)}>
         {LOCATIONS.map((loc) => (
           <option key={loc} value={loc}>
-            {loc}
+            {loc.replace(/_/g, " ")}
           </option>
         ))}
       </select>

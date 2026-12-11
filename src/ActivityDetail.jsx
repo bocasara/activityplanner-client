@@ -38,18 +38,38 @@ export default function ActivityDetail() {
 
   return (
     <div>
-      <button onClick={() => navigate("/activities")}>← Back</button>
-      <h2>{activity.name}</h2>
-      <p>{activity.description}</p>
-      <p>
-        <strong>Price:</strong> ${activity.price}
-      </p>
-      <p>
-        <strong>Location:</strong> {activity.location}
-      </p>
-      <p>
-        <strong>Interests:</strong> {activity.interests.join(", ")}
-      </p>
+      <button className="back" onClick={() => navigate("/activities")}>
+        ← Back
+      </button>
+      <div className="card">
+        <div className="hero-top">
+          <div className="grow">
+            <h2>{activity.name}</h2>
+            <p className="muted">{activity.description || "No description"}</p>
+          </div>
+          <span className="badge">${activity.price}</span>
+        </div>
+
+        <div className="meta">
+          <div className="meta-item">
+            <span className="meta-label">Price</span>
+            <span className="meta-value">${activity.price}</span>
+          </div>
+          <div className="meta-item">
+            <span className="meta-label">Location</span>
+            <span className="meta-value">
+              {String(activity.location).replace(/_/g, " ")}
+            </span>
+          </div>
+        </div>
+
+        <h4 style={{ marginTop: 20 }}>Interests</h4>
+        {activity.interests.map((i) => (
+          <span key={i} className="chip">
+            {i}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }

@@ -1,111 +1,712 @@
+/* ============================================================
+   Activity Planner — global design system (v2)
+   Sections: tokens · base · layout · app bar · typography ·
+   buttons · forms · chips · cards & lists · group page ·
+   recommendations · messages · responsive
+   ============================================================ */
+
+/* ---------- 1. Design tokens ---------- */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --accent: #6366f1;
+  --accent-2: #8b5cf6;          /* second brand color, used in gradients */
+  --accent-hover: #4f46e5;
+  --accent-soft: #eef2ff;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --text: #0f172a;
+  --muted: #64748b;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
+  --page: #f5f6fb;
+  --card: #ffffff;
+  --border: #e6e8f0;
+
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 2px 6px rgba(15, 23, 42, 0.08), 0 12px 28px rgba(79, 70, 229, 0.14);
+
+  --gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+
+  font-family: Inter, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
   color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* ---------- 2. Base ---------- */
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  min-height: 100vh;
+  /* Soft indigo glow fading into the page color. */
+  background:
+    radial-gradient(900px 320px at 50% -80px, rgba(99, 102, 241, 0.14), transparent),
+    var(--page);
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
+  width: 100%;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* ---------- 3. Layout ---------- */
+.container {
+  max-width: 780px;
   margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+  padding: 32px 20px 72px;
+}
+
+/* Page title row: title on the left, primary action on the right. */
+.page-header {
   display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
 }
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
+.page-header h2 {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+/* Small helpers used all over. */
+.grow {
+  flex: 1;
+  min-width: 0; /* lets long text truncate/wrap instead of overflowing */
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* ---------- 4. App bar ---------- */
+.appbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.appbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+/* Gradient logo tile drawn purely with CSS. */
+.brand::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--gradient);
+  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.4);
+}
+.brand:hover {
+  text-decoration: none;
+}
+
+.appbar nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.appbar nav a,
+.link-btn {
+  padding: 7px 13px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.appbar nav a:hover,
+.link-btn:hover {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  text-decoration: none;
+}
+/* NavLink adds .active to the link of the current page. */
+.appbar nav a.active {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+.link-btn {
+  background: none;
+  border: none;
+  box-shadow: none;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* ---------- 5. Typography ---------- */
+h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 16px;
+}
+h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 30px 0 12px;
+}
+h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+p {
+  margin: 8px 0;
+}
+.muted {
+  color: var(--muted);
+}
+a {
+  color: var(--accent-hover);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 6. Buttons ---------- */
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.1s, background 0.15s, border-color 0.15s,
+    color 0.15s, box-shadow 0.15s;
+}
+button:hover,
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-hover);
+  text-decoration: none;
+}
+button:active,
+.btn:active {
+  transform: translateY(1px);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+button:focus-visible,
+.btn:focus-visible,
+a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35);
+}
+
+/* Primary: gradient fill. Submit buttons and .btn links get it automatically. */
+.primary,
+.btn,
+button[type="submit"] {
+  background: var(--gradient);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+}
+.primary:hover,
+.btn:hover,
+button[type="submit"]:hover {
+  filter: brightness(1.06);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.45);
+}
+
+/* Subtle text-style button for low-priority actions. */
+.ghost {
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+  color: var(--muted);
+}
+.ghost:hover {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent-hover);
+}
+
+.danger {
+  background: var(--card);
+  border-color: #fecaca;
+  color: var(--danger);
+}
+.danger:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.back {
+  margin-bottom: 18px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+}
+
+/* ---------- 7. Forms ---------- */
+form {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin: 16px 0;
+}
+
+/* Stand-alone form pages (login, register, create/edit…) are centered cards. */
+.container > form,
+.narrow > form {
+  max-width: 500px;
+  margin: 16px auto;
+}
+.narrow {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+form input:not([type="checkbox"]):not([type="radio"]),
+form select,
+form textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  padding: 11px 13px;
+  margin: 6px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fbfbfe;
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+form input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+form input:focus,
+form select:focus,
+form textarea:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* Full-width primary submit; a following "Cancel" button sits underneath. */
+form button[type="submit"] {
+  width: 100%;
+  padding: 11px 16px;
+  margin-top: 4px;
+}
+form > button[type="button"] {
+  width: 100%;
+  margin-top: 10px;
+  box-shadow: none;
+  background: transparent;
+  color: var(--muted);
+}
+
+/* Auth pages: title block + footer link. */
+.auth-title {
+  text-align: center;
+  margin-bottom: 4px;
+}
+.auth-sub {
+  text-align: center;
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+.auth-foot {
+  text-align: center;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+/* Give auth pages a bit more air at the top. */
+.container:has(.auth-title) {
+  padding-top: 8vh;
+}
+
+/* ---------- 8. Interest chips ----------
+   Any <label> wrapping a checkbox becomes a toggle pill.
+   The real checkbox is hidden but still works (click, keyboard). */
+label:has(> input[type="checkbox"]) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+label:has(> input[type="checkbox"]):hover {
+  border-color: var(--accent);
+}
+label:has(> input[type="checkbox"]) > input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+label:has(> input[type="checkbox"]:checked) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+label:has(> input[type="checkbox"]:checked)::before {
+  content: "✓";
+  margin-right: 6px;
+  font-weight: 800;
+}
+label:has(> input[type="checkbox"]:focus-visible) {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35);
+}
+
+/* Read-only chip (shared interests, activity tags…). */
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  margin: 0 6px 6px 0;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.chip.plain {
+  background: #f1f5f9;
+  color: var(--muted);
+}
+
+/* ---------- 9. Cards, lists & avatars ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin: 14px 0;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+}
+li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+/* A row inside a list card: [icon] [text .......] [actions] */
+.li-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+ul.cards > .li-row:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(99, 102, 241, 0.4);
+}
+.item-title {
+  display: block;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.item-title:hover {
+  color: var(--accent-hover);
+  text-decoration: none;
+}
+.item-sub {
+  margin: 2px 0 6px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Round gradient initial, used for groups & members. */
+.avatar {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--gradient);
+  color: #fff;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+.avatar.lg {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  font-size: 1.4rem;
+}
+.avatar.round {
+  border-radius: 50%;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge.admin {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Friendly empty state. */
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 36px 16px;
+  background: var(--card);
+  border: 1px dashed #cfd4e4;
+  border-radius: var(--radius);
+}
+
+/* ---------- 10. Group page ---------- */
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hero-top h2 {
+  margin: 0;
+}
+.hero-top p {
+  margin: 2px 0 0;
+}
+
+/* Budget / Location / Invite code tiles. */
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.meta-item {
+  background: #f8f9fd;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+}
+.meta-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.meta-value {
+  font-weight: 700;
+}
+.code {
+  font-family: ui-monospace, Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+}
+
+/* ---------- 11. Recommendations ---------- */
+/* Budget + location + button on one row. */
+form.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 18px;
+}
+form.filters label {
+  flex: 1 1 160px;
+}
+form.filters input,
+form.filters select {
+  margin-bottom: 0;
+  height: 46px; /* same height so the two fields and the button line up */
+}
+form.filters button[type="submit"] {
+  width: auto;
+  margin: 0;
+  height: 46px;
+  padding: 0 22px;
+}
+
+.rec-card {
+  display: block;
+}
+.rec-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rec-card .item-title {
+  margin: 0;
+}
+.score-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #eceefa;
+  overflow: hidden;
+  margin: 10px 0 12px;
+}
+.score-bar > div {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--gradient);
+}
+.rec-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---------- 12. Messages ---------- */
+.error {
+  color: var(--danger);
+}
+.success {
+  color: var(--success);
+}
+/* The components use inline red/green <p> messages — restyle them as banners. */
+p[style*="color: red"] {
+  color: var(--danger) !important;
+  background: var(--danger-soft);
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.92rem;
+}
+p[style*="color: green"] {
+  color: var(--success) !important;
+  background: var(--success-soft);
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.92rem;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 28px 0;
+}
+
+/* ---------- 13. Responsive ---------- */
+@media (max-width: 600px) {
+  .container {
+    padding: 22px 14px 56px;
+  }
+  .appbar-inner {
+    padding: 10px 14px;
+  }
+  .appbar nav a,
+  .link-btn {
+    padding: 6px 9px;
+    font-size: 0.88rem;
+  }
+  .brand span,
+  .brand {
+    font-size: 1rem;
+  }
+  .li-row {
+    flex-wrap: wrap;
+  }
+  .row-actions {
+    width: 100%;
+  }
+  .page-header {
+    flex-wrap: wrap;
+  }
+  form {
+    padding: 18px;
+  }
 }

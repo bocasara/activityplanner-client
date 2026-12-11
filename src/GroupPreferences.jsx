@@ -45,12 +45,12 @@ export default function GroupPreferences({ groupId, group, onSaved }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ marginTop: 16 }}>
+    <form onSubmit={handleSubmit}>
       <h4>Group preferences</h4>
 
       <div>
         <label>
-          Budget:{" "}
+          Budget
           <input
             type="number"
             min="0"
@@ -61,9 +61,9 @@ export default function GroupPreferences({ groupId, group, onSaved }) {
         </label>
       </div>
 
-      <div style={{ marginTop: 8 }}>
+      <div>
         <label>
-          Location:{" "}
+          Location
           <select
             value={location}
             onChange={(e) => setLocation(e.target.value)}
@@ -77,7 +77,7 @@ export default function GroupPreferences({ groupId, group, onSaved }) {
         </label>
       </div>
 
-      <button type="submit" disabled={saving} style={{ marginTop: 8 }}>
+      <button type="submit" disabled={saving}>
         {saving ? "Saving..." : "Save preferences"}
       </button>
       {error && <p style={{ color: "red" }}>{error}</p>}
