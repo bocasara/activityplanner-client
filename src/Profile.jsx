@@ -25,7 +25,7 @@ export function Profile() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [interests, setInterests] = useState([]);
-  const [loading, setLoading] = useState("");
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 

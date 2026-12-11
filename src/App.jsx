@@ -10,6 +10,7 @@ import { Link, Route, Routes, Navigate, useNavigate } from "react-router-dom";
 import Group from "./Group";
 import CreateGroup from "./CreateGroup";
 import GroupDetails from "./GroupDetails";
+import EditGroup from "./EditGroup";
 
 function App() {
   const navigate = useNavigate();
@@ -104,6 +105,14 @@ function App() {
           element={
             <ProtectedRoute>
               <GroupDetails />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/groups/:id/edit"
+          element={
+            <ProtectedRoute>
+              <EditGroup />
             </ProtectedRoute>
           }
         />
